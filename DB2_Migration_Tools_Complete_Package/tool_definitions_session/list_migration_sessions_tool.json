@@ -1,0 +1,49 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "List Migration Sessions",
+    "description": "Lists all active migration sessions with summary information",
+    "version": "2.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://150.239.167.77:8000"
+    }
+  ],
+  "paths": {
+    "/sessions": {
+      "get": {
+        "operationId": "list_migration_sessions",
+        "summary": "List all active migration sessions",
+        "description": "Retrieves a list of all active migration sessions with summary information and cleanup stats",
+        "responses": {
+          "200": {
+            "description": "Sessions listed successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "total_sessions": {
+                      "type": "integer"
+                    },
+                    "cleaned_sessions": {
+                      "type": "integer"
+                    },
+                    "sessions": {
+                      "type": "object",
+                      "description": "Dictionary of session IDs and their summary information"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

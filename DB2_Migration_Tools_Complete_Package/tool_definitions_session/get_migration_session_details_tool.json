@@ -1,0 +1,72 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Get Migration Session Details",
+    "description": "Retrieves detailed information about a specific migration session",
+    "version": "2.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://150.239.167.77:8000"
+    }
+  ],
+  "paths": {
+    "/sessions/{session_id}": {
+      "get": {
+        "operationId": "get_migration_session_details",
+        "summary": "Get detailed session information",
+        "description": "Retrieves complete details about a specific migration session including all stored data",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The session ID to retrieve details for"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Session details retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "session_info": {
+                      "type": "object",
+                      "description": "Complete session information including metadata and available data"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Session not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

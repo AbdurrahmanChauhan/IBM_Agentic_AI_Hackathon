@@ -1,0 +1,115 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Extract Schema Tables",
+    "description": "Extracts all available tables from a DB2 source schema",
+    "version": "2.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://150.239.167.77:8000"
+    }
+  ],
+  "paths": {
+    "/extract-schema-tables": {
+      "post": {
+        "operationId": "extract_schema_tables",
+        "summary": "Extract all tables from schema",
+        "description": "Discovers all available tables in a DB2 schema with basic metadata including table names, types, and row counts",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "source_schema": {
+                    "type": "string",
+                    "description": "Source DB2 schema name to extract tables from",
+                    "example": "DATAPIPESRC"
+                  },
+                  "connection_string": {
+                    "type": "string",
+                    "description": "Optional DB2 connection string (uses default connection if not provided)"
+                  },
+                  "include_views": {
+                    "type": "boolean",
+                    "description": "Whether to include views in the results (default: false)",
+                    "example": false,
+                    "default": false
+                  }
+                },
+                "required": [
+                  "source_schema"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tables extracted successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    },
+                    "source_schema": {
+                      "type": "string"
+                    },
+                    "tables": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "table_name": {
+                            "type": "string"
+                          },
+                          "type": {
+                            "type": "string"
+                          },
+                          "remarks": {
+                            "type": "string"
+                          },
+                          "created": {
+                            "type": "string"
+                          },
+                          "estimated_rows": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "summary": {
+                      "type": "object",
+                      "properties": {
+                        "total_tables": {
+                          "type": "integer"
+                        },
+                        "total_views": {
+                          "type": "integer"
+                        },
+                        "total_objects": {
+                          "type": "integer"
+                        },
+                        "include_views": {
+                          "type": "boolean"
+                        }
+                      }
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

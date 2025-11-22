@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DB2 Migration Tools - Complete Architecture & Diagrams</title>
+    <script src="https://unpkg.com/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: 300;
+        }
+        
+        .header p {
+            margin: 10px 0 0 0;
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 60px;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 40px;
+        }
+        
+        .section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .section h2 {
+            color: #2a5298;
+            font-size: 2em;
+            margin-bottom: 20px;
+            border-left: 5px solid #2a5298;
+            padding-left: 20px;
+        }
+        
+        .section h3 {
+            color: #1e3c72;
+            font-size: 1.5em;
+            margin: 30px 0 15px 0;
+        }
+        
+        .diagram-container {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 1px solid #e9ecef;
+        }
+        
+        .diagram-title {
+            font-weight: bold;
+            color: #2a5298;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        
+        .description {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .feature-card {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            border-left: 4px solid #28a745;
+        }
+        
+        .feature-card h4 {
+            color: #2a5298;
+            margin: 0 0 10px 0;
+        }
+        
+        .toc {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .toc h3 {
+            margin-top: 0;
+            color: #2a5298;
+        }
+        
+        .toc ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .toc li {
+            margin: 8px 0;
+        }
+        
+        .toc a {
+            color: #1e3c72;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .toc a:hover {
+            color: #2a5298;
+            text-decoration: underline;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+        
+        .mermaid {
+            text-align: center;
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .header {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .section h2 {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏗️ DB2 Migration Tools</h1>
+            <p>Complete Architecture & Technical Diagrams</p>
+            <p>Session-Based Architecture with WatsonX Orchestrate Integration</p>
+            <p><strong>Version 1.0.0</strong> | Generated: November 22, 2025</p>
+        </div>
+        
+        <div class="content">
+            <!-- Table of Contents -->
+            <div class="toc">
+                <h3>📋 Table of Contents</h3>
+                <ul>
+                    <li><a href="#overview">1. System Overview & Statistics</a></li>
+                    <li><a href="#system-architecture">2. System Architecture Diagram</a></li>
+                    <li><a href="#component-architecture">3. Component Architecture</a></li>
+                    <li><a href="#use-cases">4. Use Case Diagrams</a></li>
+                    <li><a href="#sequence-diagrams">5. Sequence Diagrams</a></li>
+                    <li><a href="#data-flow">6. Data Flow Diagrams</a></li>
+                    <li><a href="#deployment">7. Deployment Architecture</a></li>
+                    <li><a href="#session-management">8. Session Management Architecture</a></li>
+                    <li><a href="#error-handling">9. Error Handling & Fallback Flow</a></li>
+                    <li><a href="#network-topology">10. Network Topology</a></li>
+                    <li><a href="#security">11. Security Architecture</a></li>
+                    <li><a href="#ai-integration">12. AI Integration Flow</a></li>
+                </ul>
+            </div>
+
+            <!-- System Overview -->
+            <section id="overview" class="section">
+                <h2>1. System Overview & Statistics</h2>
+                
+                <div class="description">
+                    <strong>Project Overview:</strong> The DB2 Migration Tools provide a comprehensive, session-based solution for migrating DB2 databases with full WatsonX Orchestrate integration. The system uses a lightweight, scalable architecture optimized for enterprise-grade database migrations.
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">11</div>
+                        <div class="stat-label">Migration Tools</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">15</div>
+                        <div class="stat-label">API Endpoints</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">3</div>
+                        <div class="stat-label">Core Components</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">2</div>
+                        <div class="stat-label">Database Targets</div>
+                    </div>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <h4>🔄 Session-Based Architecture</h4>
+                        <p>Lightweight API calls with server-side data storage for optimal WatsonX performance</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🤖 AI Enhancement</h4>
+                        <p>WatsonX AI integration for intelligent mapping and code optimization</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🛡️ Robust Error Handling</h4>
+                        <p>Comprehensive fallback mechanisms and validation</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🚀 Auto Migration Pipeline</h4>
+                        <p>End-to-end automated migration workflow</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- System Architecture -->
+            <section id="system-architecture" class="section">
+                <h2>2. System Architecture Diagram</h2>
+                
+                <div class="description">
+                    <strong>High-Level Architecture:</strong> The system follows a microservices-style architecture with clear separation of concerns between the WatsonX integration layer, API gateway, business logic, and data persistence layers.
+                </div>
+
+                <div class="diagram-container">
+                    <div class="diagram-title">System Architecture Overview</div>
+                    <div class="mermaid">
+                        graph TB
+                            subgraph "WatsonX Orchestrate Layer"
+                                WO[WatsonX Orchestrate]
+                                TD[Tool Definitions]
+                            end
+                            
+                            subgraph "API Gateway Layer"
+                                API[FastAPI Server<br/>Port 8000]
+                                CORS[CORS Middleware]
+                                VAL[Request Validation]
+                            end
+                            
+                            subgraph "Business Logic Layer"
+                                SM[Session Manager]
+                                MT[Migration Tools]
+                                AI[AI Service]
+                            end
+                            
+                            subgraph "Data Persistence Layer"
+                                MEM[In-Memory Sessions]
+                                CACHE[Result Cache]
+                            end
+                            
+                            subgraph "External Services"
+                                DB2SRC[(DB2 Source)]
+                                DB2TGT[(DB2 Target)]
+                                SF[(Snowflake)]
+                                WATSON[WatsonX AI]
+                            end
+                            
+                            WO --> TD
+                            TD --> API
+                            API --> CORS
+                            CORS --> VAL
+                            VAL --> SM
+                            SM --> MT
+                            MT --> AI
+                            SM --> MEM
+                            MT --> CACHE
+                            MT --> DB2SRC
+                            MT --> DB2TGT
+                            MT --> SF
+                            AI --> WATSON
+                            
+                            style WO fill:#e1f5fe
+                            style API fill:#f3e5f5
+                            style SM fill:#e8f5e8
+                            style MT fill:#fff3e0
+                            style DB2SRC fill:#ffebee
+                            style DB2TGT fill:#ffebee
+                            style SF fill:#e3f2fd
+                    </div>
+                </div>
+            </section>
+
+            <!-- Component Architecture -->
+            <section id="component-architecture" class="section">
+                <h2>3. Component Architecture</h2>
+                
+                <div class="description">
+                    <strong>Component Breakdown:</strong> Each component has specific responsibilities and clear interfaces, ensuring maintainability and scalability.
+                </div>
+
+                <div class="diagram-container">
+                    <div class="diagram-title">Component Interaction Diagram</div>
+                    <div class="mermaid">
+                        classDiagram
+                            class FastAPIServer {
+                                +create_session()
+                                +discover_metadata()
+                                +execute_ddl()
+                                +generate_mapping()
+                                +generate_pyspark()
+                                +automated_pipeline()
+                            }
+                            
+                            class SessionManager {
+                                +create_session(schema_info)
+                                +store_discovery_result()
+                                +store_ddl_result()
+                                +get_session(session_id)
+                                +cleanup_expired_sessions()
+                            }
+                            
+                            class MigrationTools {
+                                +extract_schema_tables()
+                                +discover_source_metadata()
+                                +generate_target_ddl()
+                                +execute_target_ddl()
+                                +generate_mapping_rules()
+                                +generate_pyspark_code()
+                            }
+                            
+                            class AIService {
+                                +watsonx_generate_text()
+                                +enhance_pyspark_code()
+                                +optimize_mappings()
+                            }
+                            
+                            class DatabaseConnector {
+                                +connect_db2()
+                                +execute_query()
+                                +get_table_metadata()
+                                +create_tables()
+                            }
+                            
+                            FastAPIServer --> SessionManager
+                            FastAPIServer --> MigrationTools
+                            MigrationTools --> AIService
+                            MigrationTools --> DatabaseConnector
+                            SessionManager --> MigrationSession
+                            
+                            class MigrationSession {
+                                +session_id: str
+                                +created_at: datetime
+                                +metadata: dict
+                                +data: dict
+                            }
+                    </div>
+                </div>
+            </section>
+
+            <!-- Use Cases -->
+            <section id="use-cases" class="section">
+                <h2>4. Use Case Diagrams</h2>
+                
+                <div class="description">
+                    <strong>Actor Interactions:</strong> The system supports multiple user personas with different levels of technical expertise.
+                </div>
+
+                <div class="diagram-container">
+                    <div class="diagram-title">Primary Use Cases</div>
+                    <div class="mermaid">
+                        graph TB
+                            subgraph "Actors"
+                                DA[Database Administrator]
+                                DEV[Developer]
+                                BU[Business User]
+                                SYS[System Admin]
+                            end
+                            
+                            subgraph "DB2 Migration System"
+                                subgraph "Schema Discovery"
+                                    UC1[Extract Schema Tables]
+                                    UC2[Discover Table Metadata]
+                                end
+                                
+                                subgraph "Migration Planning"
+                                    UC3[Create Migration Session]
+                                    UC4[Generate Target DDL]
+                                    UC5[Generate Mapping Rules]
+                                end
+                                
+                                subgraph "Code Generation"
+                                    UC6[Generate PySpark Code]
+                                    UC7[AI Code Enhancement]
+                                end
+                                
+                                subgraph "Execution"
+                                    UC8[Execute DDL Creation]
+                                    UC9[Run Automated Pipeline]
+                                end
+                                
+                                subgraph "Management"
+                                    UC10[Monitor Sessions]
+                                    UC11[Manage Deployments]
+                                end
+                            end
+                            
+                            DA --> UC1
+                            DA --> UC2
+                            DA --> UC3
+                            DA --> UC8
+                            
+                            DEV --> UC4
+                            DEV --> UC5
+                            DEV --> UC6
+                            DEV --> UC7
+                            
+                            BU --> UC9
+                            BU --> UC10
+                            
+                            SYS --> UC11
+                            SYS --> UC10
+                    </div>
+                </div>
+
+                <div class="diagram-container">
+                    <div class="diagram-title">Advanced Use Cases</div>
+                    <div class="mermaid">
+                        graph LR
+                            subgraph "Migration Scenarios"
+                                UC1[Single Table Migration]
+                                UC2[Bulk Schema Migration]
+                                UC3[Incremental Migration]
+                                UC4[Cross-Platform Migration]
+                            end
+                            
+                            subgraph "Integration Scenarios"
+                                UC5[WatsonX Orchestrate Integration]
+                                UC6[API Direct Access]
+                                UC7[Automated CI/CD Pipeline]
+                            end
+                            
+                            subgraph "Monitoring Scenarios"
+                                UC8[Real-time Progress Tracking]
+                                UC9[Error Handling & Recovery]
+                                UC10[Performance Optimization]
+                            end
+                            
+                            UC1 --> UC5
+                            UC2 --> UC7
+                            UC3 --> UC8
+                            UC4 --> UC6
+                            UC5 --> UC9
+                            UC7 --> UC10
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sequence Diagrams -->
+            <section id="sequence-diagrams" class="section">
+                <h2>5. Sequence Diagrams</h2>
+                
+                <div class="description">
+                    <strong>Process Flows:</strong> Detailed interaction sequences for key migration workflows.
+                </div>
+
+                <div class="diagram-container">
+                    <div class="diagram-title">Complete Migration Workflow Sequence</div>
+                    <div class="mermaid">
+                        sequenceDiagram
+                            participant U as User
+                            participant WO as WatsonX Orchestrate
+                            participant API as FastAPI Server
+                            participant SM as Session Manager
+                            participant MT as Migration Tools
+                            participant DB as Database
+                            participant AI as WatsonX AI
+                            
+                            U->>WO: Initiate Migration
+                            WO->>API: POST /create-session
+                            API->>SM: create_session()
+                            SM->>SM: Generate session_id
+                            SM-->>API: session_id
+                            API-->>WO: {session_id}
+                            WO-->>U: Session Created
+                            
+                            U->>WO: Extract Schema Tables
+                            WO->>API: POST /extract-schema-tables
+                            API->>MT: extract_schema_tables()
+                            MT->>DB: Query SYSCAT.TABLES
+                            DB-->>MT: Table list
+                            MT-->>API: Tables data
+                            API-->>WO: {tables}
+                            WO-->>U: Available Tables
+                            
+                            U->>WO: Discover Metadata
+                            WO->>API: POST /discover-metadata
+                            API->>MT: discover_source_metadata()
+                            MT->>DB: Query SYSCAT.COLUMNS
+                            DB-->>MT: Column metadata
+                            MT-->>SM: Store discovery result
+                            SM-->>API: Success
+                            API-->>WO: {status: success}
+                            WO-->>U: Metadata Discovered
+                            
+                            U->>WO: Execute DDL
+                            WO->>API: POST /execute-ddl
+                            API->>SM: get_session_data()
+                            SM-->>API: Discovery results
+                            API->>MT: execute_target_ddl()
+                            MT->>MT: Generate DDL
+                            MT->>DB: CREATE TABLE statements
+                            DB-->>MT: Execution results
+                            MT-->>SM: Store DDL results
+                            SM-->>API: Success
+                            API-->>WO: {status: success}
+                            WO-->>U: Tables Created
+                            
+                            U->>WO: Generate PySpark Code
+                            WO->>API: POST /generate-pyspark-code
+                            API->>SM: get_session_data()
+                            SM-->>API: All session data
+                            API->>MT: generate_pyspark_code()
+                            MT->>AI: Request code enhancement
+                            AI-->>MT: Enhanced code
+                            MT-->>SM: Store PySpark result
+                            SM-->>API: Success
+                            API-->>WO: {pyspark_code}
+                            WO-->>U: Migration Code Ready
+                    </div>
+                </div>
+
+                <div class="diagram-container">
+                    <div class="diagram-title">Error Handling & Fallback Sequence</div>
+                    <div class="mermaid">
+                        sequenceDiagram
+                            participant API as FastAPI Server
+                            participant SM as Session Manager
+                            participant MT as Migration Tools
+                            participant DB as Database
+                            participant LOG as Logger
+                            
+                            API->>MT: execute_target_ddl()
+                            MT->>SM: get_discovery_results()
+                            
+                            alt Discovery Results Available
+                                SM-->>MT: {discovery_data}
+                                MT->>MT: Generate DDL from discovery
+                            else No Discovery Results
+                                MT->>LOG: Log fallback trigger
+                                MT->>DB: Query metadata directly
+                                DB-->>MT: Direct metadata
+                                MT->>MT: Generate DDL from direct query
+                            end
+                            
+                            MT->>DB: CREATE TABLE statement
+                            
+                            alt Table Creation Success
+                                DB-->>MT: Success
+                                MT-->>SM: Store success result
+                            else Table Already Exists
+                                DB-->>MT: Error: Table exists
+                                MT->>LOG: Log table exists
+                                
+                                alt Force Recreate = True
+                                    MT->>DB: DROP TABLE IF EXISTS
+                                    DB-->>MT: Table dropped
+                                    MT->>DB: CREATE TABLE
+                                    DB-->>MT: Success
+                                else Force Recreate = False
+                                    MT->>MT: Skip creation
+                                end
+                                
+                                MT-->>SM: Store result
+                            else Database Error
+                                DB-->>MT: Connection/SQL Error
+                                MT->>LOG: Log error details
+                                MT->>MT: Prepare error response
+                                MT-->>API: {error: details}
+                            end
+                            
+                            SM-->>API: Final result
+                            API-->>API: Format response
+                    </div>
+                </div>
+            </section>
+
+            <!-- Data Flow -->
+            <section id="data-flow" class="section">
+                <h2>6. Data Flow Diagrams</h2>
+                
+                <div class="description">
+                    <strong>Data Movement:</strong> How data flows through the system from source discovery to target creation.
+                </div>
+
+                <div class="diagram-container">
+                    <div class="diagram-title">Data Flow Architecture</div>
+                    <div class="mermaid">
+                        flowchart TD
+                            subgraph "Source Layer"
+                                SDB[(Source DB2)]
+                                SMD[Source Metadata]
+                                STB[Source Tables]
+                            end
+                            
+                            subgraph "Processing Layer"
+                                EXT[Extract Tool]
+                                DISC[Discovery Tool]
+                                DDL[DDL Generator]
+                                MAP[Mapping Engine]
+                                SPARK[PySpark Generator]
+                            end
+                            
+                            subgraph "Session Storage"
+                                SESS[Session Manager]
+                                CACHE[Data Cache]
+                                META[Metadata Store]
+                            end
+                            
+                            subgraph "Target Layer"
+                                TDB[(Target DB2)]
+                                TSF[(Target Snowflake)]
+                                TDDL[Target DDL]
+                                TCODE[Migration Code]
+                            end
+                            
+                            subgraph "AI Enhancement"
+                                WAI[WatsonX AI]
+                                OPT[Code Optimizer]
+                                ENH[Enhancement Engine]
+                            end
+                            
+                            SDB --> EXT
+                            EXT --> STB
+                            STB --> DISC
+                            DISC --> SMD
+                            SMD --> SESS
+                            
+                            SESS --> DDL
+                            DDL --> TDDL
+                            TDDL --> TDB
+                            TDDL --> TSF
+                            
+                            SESS --> MAP
+                            MAP --> SPARK
+                            SPARK --> WAI
+                            WAI --> OPT
+                            OPT --> ENH
+                            ENH --> TCODE
+                            
+                            SESS --> CACHE
+                            CACHE --> META
+                            
+                            style SDB fill:#ffebee
+                            style TDB fill:#e8f5e8
+                            style TSF fill:#e3f2fd
+                            style SESS fill:#fff3e0
+                            style WAI fill:#f3e5f5
+                    </div>
+                </div>
+
+                <div class="diagram-container">
+                    <div class="diagram-title">Session Data Flow</div>
+                    <div class="mermaid">
+                        graph LR
+                            subgraph "Session Lifecycle"
+                                START[Session Start]
+                                INIT[Initialize Session]
+                                DISC[Discovery Phase]
+                                DDL[DDL Phase]
+                                MAP[Mapping Phase]
+                                CODE[Code Generation]
+                                END[Session Complete]
+                            end
+                            
+                            subgraph "Data States"
+                                EMPTY[Empty Session]
+                                META[With Metadata]
+                                SCHEMA[With Schema]
+                                RULES[With Mappings]
+                                FINAL[Complete Data]
+                            end
+                            
+                            START --> INIT
+                            INIT --> EMPTY
+                            EMPTY --> DISC
+                            DISC --> META
+                            META --> DDL
+                            DDL --> SCHEMA
+                            SCHEMA --> MAP
+                            MAP --> RULES
+                            RULES --> CODE
+                            CODE --> FINAL
+                            FINAL --> END
+                            
+                            style START fill:#4caf50
+                            style END fill:#2196f3
+                            style FINAL fill:#ff9800
+                    </div>
+                </div>
+            </section>
+
+            <!-- Deployment Architecture -->
+            <section id="deployment" class="section">
+                <h2>7. Deployment Architecture</h2>
+                
+                <div class="description">
+                    <strong>Infrastructure Setup:</strong> Production-ready deployment configuration with high availability and scalability considerations.
+                </div>
+
+                <div class="diagram-container">
+                    <div class="diagram-title">Production Deployment Architecture</div>
+                    <div class="mermaid">
+                        graph TB
+                            subgraph "IBM Cloud"
+                                subgraph "WatsonX Services"
+                                    WO[WatsonX Orchestrate]
+                                    WAI[WatsonX AI]
+                                    WS[WatsonX Studio]
+                                end
+                            end
+                            
+                            subgraph "Application Layer"
+                                subgraph "Load Balancer"
+                                    LB[Load Balancer]
+                                end
+                                
+                                subgraph "API Servers"
+                                    API1[FastAPI Server 1<br/>Port 8000]
+                                    API2[FastAPI Server 2<br/>Port 8001]
+                                    API3[FastAPI Server N<br/>Port 800N]
+                                end
+                                
+                                subgraph "Session Storage"
+                                    REDIS[(Redis Cluster)]
+                                    MEM[In-Memory Store]
+                                end
+                            end
+                            
+                            subgraph "Database Layer"
+                                subgraph "Source Databases"
+                                    DB2_1[(DB2 Source 1)]
+                                    DB2_2[(DB2 Source 2)]
+                                    DB2_N[(DB2 Source N)]
+                                end
+                                
+                                subgraph "Target Databases"
+                                    DB2_T1[(DB2 Target 1)]
+                                    DB2_T2[(DB2 Target 2)]
+                                    SF_T[(Snowflake Target)]
+                                end
+                            end
+                            
+                            subgraph "Monitoring & Logging"
+                                MON[Monitoring Dashboard]
+                                LOG[Centralized Logging]
+                                ALERT[Alert Manager]
+                            end
+                            
+                            WO --> LB
+                            LB --> API1
+                            LB --> API2
+                            LB --> API3
+                            
+                            API1 --> REDIS
+                            API2 --> REDIS
+                            API3 --> MEM
+                            
+                            API1 --> DB2_1
+                            API2 --> DB2_2
+                            API3 --> DB2_N
+                            
+                            API1 --> DB2_T1
+                            API2 --> DB2_T2
+                            API3 --> SF_T
+                            
+                            API1 --> WAI
+                            API2 --> WAI
+                            API3 --> WAI
+                            
+                            API1 --> MON
+                            API2 --> LOG
+                            API3 --> ALERT
+                            
+                            style WO fill:#e1f5fe
+                            style LB fill:#f3e5f5
+                            style REDIS fill:#ffebee
+                            style MON fill:#e8f5e8
+                    </div>
+                </div>
+            </section>
+
+            <!-- Session Management -->
+            <section id="session-management" class="section">
+                <h2>8. Session Management Architecture</h2>
+                
+                <div class="description">
+                    <strong>Session Lifecycle:</strong> Comprehensive session management with automatic cleanup and thread-safe operations.
+                </div>
+
+                <div class="diagram-container">
+                    <div class="diagram-title">Session Management Flow</div>
+                    <div class="mermaid">
+                        stateDiagram-v2
+                            [*] --> Creating
+                            Creating --> Active : Session ID Generated
+                            Active --> Discovering : Discovery Started
+                            Discovering --> MetadataStored : Metadata Cached
+                            MetadataStored --> DDLGenerated : DDL Created
+                            DDLGenerated --> TablesCreated : Tables Executed
+                            TablesCreated --> MappingsGenerated : Mappings Created
+                            MappingsGenerated --> CodeGenerated : PySpark Generated
+                            CodeGenerated --> Complete : All Steps Done
+                            
+                            Active --> Idle : No Activity
+                            Discovering --> Idle : Timeout
+                            MetadataStored --> Idle : Timeout
+                            DDLGenerated --> Idle : Timeout
+                            TablesCreated --> Idle : Timeout
+                            MappingsGenerated --> Idle : Timeout
+                            
+                            Idle --> Expired : 24h Timeout
+                            Expired --> [*] : Auto Cleanup
+                            
+                            Complete --> ManualDelete : User Action
+                            ManualDelete --> [*] : Deleted
+                            
+                            Active --> Error : Exception
+                            Discovering --> Error : DB Error
+                            Error --> [*] : Error Cleanup
+                    </div>
+                </div>
+
+                <div class="diagram-container">
+                    <div class="diagram-title">Session Data Structure</div>
+                    <div class="mermaid">
+                        erDiagram
+                            SESSION ||--o{ DISCOVERY_RESULT : stores
+                            SESSION ||--o{ DDL_RESULT : stores
+                            SESSION ||--o{ MAPPING_RESULT : stores
+                            SESSION ||--o{ PYSPARK_RESULT : stores
+                            SESSION ||--o{ EXECUTION_RESULT : stores
+                            
+                            SESSION {
+                                string session_id PK
+                                datetime created_at
+                                datetime last_accessed
+                                string source_schema
+                                string target_schema
+                                array table_names
+                                string status
+                                dict metadata
+                            }
+                            
+                            DISCOVERY_RESULT {
+                                string session_id FK
+                                dict discovered_tables
+                                dict table_metadata
+                                datetime timestamp
+                            }
+                            
+                            DDL_RESULT {
+                                string session_id FK
+                                dict ddl_statements
+                                dict creation_results
+                                datetime timestamp
+                            }
+                            
+                            MAPPING_RESULT {
+                                string session_id FK
+                                dict mapping_rules
+                                string strategy
+                                datetime timestamp
+                            }
+                            
+                            PYSPARK_RESULT {
+                                string session_id FK
+                                string pyspark_code
+                                dict optimization_details
+                                boolean ai_enhanced
+                                datetime timestamp
+                            }
+                            
+                            EXECUTION_RESULT {
+                                string session_id FK
+                                dict execution_status
+                                array created_tables
+                                array errors
+                                datetime timestamp
+                            }
+                    </div>
+                </div>
+            </section>
+
+            <!-- Error Handling -->
+            <section id="error-handling" class="section">
+                <h2>9. Error Handling & Fallback Flow</h2>
+                
+                <div class="description">
+                    <strong>Resilience Design:</strong> Multi-layered error handling with intelligent fallback mechanisms.
+                </div>
+
+                <div class="diagram-container">
+                    <div class="diagram-title">Error Handling Decision Tree</div>
+                    <div class="mermaid">
+                        flowchart TD
+                            START[API Request] --> VAL{Input Validation}
+                            VAL -->|Valid| SESS{Session Exists?}
+                            VAL -->|Invalid| ERR1[Return Validation Error]
+                            
+                            SESS -->|Exists| PROC[Process Request]
+                            SESS -->|Missing| ERR2[Return Session Error]
+                            
+                            PROC --> DB{Database Connection}
+                            DB -->|Connected| EXEC[Execute Operation]
+                            DB -->|Failed| RETRY{Retry Count < 3?}
+                            
+                            RETRY -->|Yes| WAIT[Wait 1s]
+                            WAIT --> DB
+                            RETRY -->|No| ERR3[Return DB Error]
+                            
+                            EXEC --> RESULT{Operation Success?}
+                            RESULT -->|Success| STORE[Store Result]
+                            RESULT -->|Error| FALLBACK{Fallback Available?}
+                            
+                            FALLBACK -->|Yes| ALT[Alternative Method]
+                            ALT --> RESULT
+                            FALLBACK -->|No| ERR4[Return Operation Error]
+                            
+                            STORE --> SUCCESS[Return Success]
+                            
+                            ERR1 --> LOG[Log Error]
+                            ERR2 --> LOG
+                            ERR3 --> LOG
+                            ERR4 --> LOG
+                            LOG --> RESPONSE[Error Response]
+                            
+                            style START fill:#4caf50
+                            style SUCCESS fill:#2196f3
+                            style ERR1 fill:#f44336
+                            style ERR2 fill:#f44336
+                            style ERR3 fill:#f44336
+                            style ERR4 fill:#f44336
+                    </div>
+                </div>
+
+                <div class="diagram-container">
+                    <div class="diagram-title">Fallback Mechanisms</div>
+                    <div class="mermaid">
+                        graph LR
+                            subgraph "Primary Methods"
+                                PM1[Session-Based Discovery]
+                                PM2[Cached DDL Generation]
+                                PM3[Stored Mapping Rules]
+                                PM4[AI-Enhanced Code]
+                            end
+                            
+                            subgraph "Fallback Methods"
+                                FB1[Direct DB Query]
+                                FB2[Template DDL Generation]
+                                FB3[Default Mapping Strategy]
+                                FB4[Standard PySpark Template]
+                            end
+                            
+                            subgraph "Last Resort"
+                                LR1[Manual Intervention Required]
+                                LR2[Error Response with Guidance]
+                                LR3[Partial Success Mode]
+                            end
+                            
+                            PM1 -->|Failed| FB1
+                            PM2 -->|Failed| FB2
+                            PM3 -->|Failed| FB3
+                            PM4 -->|Failed| FB4
+                            
+                            FB1 -->|Failed| LR1
+                            FB2 -->|Failed| LR2
+                            FB3 -->|Failed| LR2
+                            FB4 -->|Failed| LR3
+                            
+                            style PM1 fill:#4caf50
+                            style PM2 fill:#4caf50
+                            style FB1 fill:#ff9800
+                            style FB2 fill:#ff9800
+                            style LR1 fill:#f44336
+                            style LR2 fill:#f44336
+                    </div>
+                </div>
+            </section>
+
+            <!-- Network Topology -->
+            <section id="network-topology" class="section">
+                <h2>10. Network Topology</h2>
+                
+                <div class="description">
+                    <strong>Network Design:</strong> Secure, scalable network architecture with proper isolation and access controls.
+                </div>
+
+                <div class="diagram-container">
+                    <div class="diagram-title">Network Topology Diagram</div>
+                    <div class="mermaid">
+                        graph TB
+                            subgraph "Internet"
+                                USER[End Users]
+                                ADMIN[Administrators]
+                            end
+                            
+                            subgraph "DMZ Zone"
+                                FW1[Firewall 1]
+                                LB[Load Balancer]
+                                PROXY[Reverse Proxy]
+                            end
+                            
+                            subgraph "Application Zone"
+                                FW2[Firewall 2]
+                                subgraph "App Servers"
+                                    API1[API Server 1<br/>10.0.1.10:8000]
+                                    API2[API Server 2<br/>10.0.1.11:8000]
+                                    API3[API Server 3<br/>10.0.1.12:8000]
+                                end
+                                CACHE[Redis Cache<br/>10.0.1.20:6379]
+                            end
+                            
+                            subgraph "Database Zone"
+                                FW3[Firewall 3]
+                                subgraph "Source DBs"
+                                    SRC1[Source DB2-1<br/>10.0.2.10:50000]
+                                    SRC2[Source DB2-2<br/>10.0.2.11:50000]
+                                end
+                                subgraph "Target DBs"
+                                    TGT1[Target DB2<br/>10.0.2.20:50000]
+                                    TGT2[Snowflake<br/>External]
+                                end
+                            end
+                            
+                            subgraph "External Services"
+                                IBM[IBM Cloud<br/>WatsonX Services]
+                                MON[Monitoring<br/>External]
+                            end
+                            
+                            USER --> FW1
+                            ADMIN --> FW1
+                            FW1 --> LB
+                            LB --> PROXY
+                            PROXY --> FW2
+                            
+                            FW2 --> API1
+                            FW2 --> API2
+                            FW2 --> API3
+                            API1 --> CACHE
+                            API2 --> CACHE
+                            API3 --> CACHE
+                            
+                            API1 --> FW3
+                            API2 --> FW3
+                            API3 --> FW3
+                            FW3 --> SRC1
+                            FW3 --> SRC2
+                            FW3 --> TGT1
+                            FW3 --> TGT2
+                            
+                            API1 --> IBM
+                            API2 --> IBM
+                            API3 --> IBM
+                            
+                            API1 --> MON
+                            API2 --> MON
+                            API3 --> MON
+                            
+                            style FW1 fill:#f44336
+                            style FW2 fill:#f44336
+                            style FW3 fill:#f44336
+                            style IBM fill:#e1f5fe
+                    </div>
+                </div>
+            </section>
+
+            <!-- Security Architecture -->
+            <section id="security" class="section">
+                <h2>11. Security Architecture</h2>
+                
+                <div class="description">
+                    <strong>Security Layers:</strong> Multi-layered security approach with authentication, authorization, and data protection.
+                </div>
+
+                <div class="diagram-container">
+                    <div class="diagram-title">Security Flow Diagram</div>
+                    <div class="mermaid">
+                        flowchart TD
+                            subgraph "Client Layer"
+                                CLIENT[Client Request]
+                                CERT[SSL Certificate]
+                            end
+                            
+                            subgraph "Authentication Layer"
+                                AUTH[WatsonX Authentication]
+                                TOKEN[API Token Validation]
+                                IAM[IBM IAM]
+                            end
+                            
+                            subgraph "Authorization Layer"
+                                RBAC[Role-Based Access Control]
+                                PERM[Permission Check]
+                                SCOPE[API Scope Validation]
+                            end
+                            
+                            subgraph "Application Layer"
+                                VALID[Input Validation]
+                                SANIT[Data Sanitization]
+                                RATE[Rate Limiting]
+                            end
+                            
+                            subgraph "Data Layer"
+                                ENCRYPT[Data Encryption]
+                                CONN[Secure DB Connections]
+                                AUDIT[Audit Logging]
+                            end
+                            
+                            CLIENT --> CERT
+                            CERT --> AUTH
+                            AUTH --> TOKEN
+                            TOKEN --> IAM
+                            IAM --> RBAC
+                            RBAC --> PERM
+                            PERM --> SCOPE
+                            SCOPE --> VALID
+                            VALID --> SANIT
+                            SANIT --> RATE
+                            RATE --> ENCRYPT
+                            ENCRYPT --> CONN
+                            CONN --> AUDIT
+                            
+                            style CLIENT fill:#4caf50
+                            style AUTH fill:#ff9800
+                            style RBAC fill:#2196f3
+                            style ENCRYPT fill:#9c27b0
+                    </div>
+                </div>
+
+                <div class="diagram-container">
+                    <div class="diagram-title">Security Controls Matrix</div>
+                    <div class="mermaid">
+                        graph TB
+                            subgraph "Authentication Controls"
+                                AC1[IBM IAM Integration]
+                                AC2[API Key Management]
+                                AC3[Token Validation]
+                                AC4[Session Management]
+                            end
+                            
+                            subgraph "Authorization Controls"
+                                AZ1[Role-Based Access]
+                                AZ2[Resource Permissions]
+                                AZ3[API Scope Control]
+                                AZ4[Data Access Control]
+                            end
+                            
+                            subgraph "Data Protection"
+                                DP1[Encryption at Rest]
+                                DP2[Encryption in Transit]
+                                DP3[Data Masking]
+                                DP4[Secure Storage]
+                            end
+                            
+                            subgraph "Network Security"
+                                NS1[Firewall Rules]
+                                NS2[VPC Isolation]
+                                NS3[SSL/TLS]
+                                NS4[Network Monitoring]
+                            end
+                            
+                            subgraph "Monitoring & Compliance"
+                                MC1[Audit Logging]
+                                MC2[Security Monitoring]
+                                MC3[Compliance Reporting]
+                                MC4[Incident Response]
+                            end
+                            
+                            AC1 --> AZ1
+                            AC2 --> AZ2
+                            AC3 --> AZ3
+                            AC4 --> AZ4
+                            
+                            AZ1 --> DP1
+                            AZ2 --> DP2
+                            AZ3 --> DP3
+                            AZ4 --> DP4
+                            
+                            DP1 --> NS1
+                            DP2 --> NS2
+                            DP3 --> NS3
+                            DP4 --> NS4
+                            
+                            NS1 --> MC1
+                            NS2 --> MC2
+                            NS3 --> MC3
+                            NS4 --> MC4
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI Integration -->
+            <section id="ai-integration" class="section">
+                <h2>12. AI Integration Flow</h2>
+                
+                <div class="description">
+                    <strong>WatsonX AI Enhancement:</strong> Intelligent code generation and optimization using IBM WatsonX AI models.
+                </div>
+
+                <div class="diagram-container">
+                    <div class="diagram-title">AI Integration Architecture</div>
+                    <div class="mermaid">
+                        flowchart TD
+                            subgraph "Migration Tools"
+                                SPARK[PySpark Generator]
+                                MAP[Mapping Engine]
+                                OPT[Code Optimizer]
+                            end
+                            
+                            subgraph "AI Service Layer"
+                                AI[AI Service Handler]
+                                PROMPT[Prompt Engineering]
+                                VALIDATE[Response Validation]
+                            end
+                            
+                            subgraph "WatsonX Platform"
+                                WAI[WatsonX AI]
+                                MODEL[Foundation Models]
+                                TUNE[Fine-tuned Models]
+                            end
+                            
+                            subgraph "Enhancement Types"
+                                CODE[Code Optimization]
+                                PERF[Performance Tuning]
+                                ERROR[Error Handling]
+                                BEST[Best Practices]
+                            end
+                            
+                            SPARK --> AI
+                            MAP --> AI
+                            OPT --> AI
+                            
+                            AI --> PROMPT
+                            PROMPT --> WAI
+                            WAI --> MODEL
+                            WAI --> TUNE
+                            
+                            MODEL --> VALIDATE
+                            TUNE --> VALIDATE
+                            VALIDATE --> CODE
+                            VALIDATE --> PERF
+                            VALIDATE --> ERROR
+                            VALIDATE --> BEST
+                            
+                            CODE --> SPARK
+                            PERF --> SPARK
+                            ERROR --> SPARK
+                            BEST --> SPARK
+                            
+                            style WAI fill:#e1f5fe
+                            style AI fill:#f3e5f5
+                            style SPARK fill:#e8f5e8
+                    </div>
+                </div>
+
+                <div class="diagram-container">
+                    <div class="diagram-title">AI Enhancement Process</div>
+                    <div class="mermaid">
+                        sequenceDiagram
+                            participant MT as Migration Tools
+                            participant AI as AI Service
+                            participant WX as WatsonX AI
+                            participant VAL as Validator
+                            
+                            MT->>AI: Request code enhancement
+                            AI->>AI: Prepare prompt template
+                            AI->>AI: Add context & metadata
+                            AI->>WX: Send enhancement request
+                            
+                            Note over WX: AI Model Processing
+                            WX->>WX: Analyze code structure
+                            WX->>WX: Apply optimizations
+                            WX->>WX: Generate improvements
+                            
+                            WX-->>AI: Enhanced code response
+                            AI->>VAL: Validate response
+                            
+                            alt Valid Response
+                                VAL-->>AI: Validation passed
+                                AI->>AI: Format code
+                                AI-->>MT: Enhanced code
+                            else Invalid Response
+                                VAL-->>AI: Validation failed
+                                AI->>AI: Log error
+                                AI-->>MT: Original code (fallback)
+                            end
+                            
+                            MT->>MT: Apply enhancements
+                            MT->>MT: Test code validity
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <div style="text-align: center; padding: 40px; background: #f8f9fa; margin-top: 40px; border-radius: 10px;">
+                <h3 style="color: #2a5298; margin-bottom: 20px;">🎯 Architecture Summary</h3>
+                <p><strong>The DB2 Migration Tools represent a comprehensive, enterprise-grade solution for database migrations with cutting-edge AI integration and robust session-based architecture.</strong></p>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin: 20px 0;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 2em; color: #4caf50;">✅</div>
+                        <div><strong>Production Ready</strong></div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 2em; color: #2196f3;">🔄</div>
+                        <div><strong>Scalable Architecture</strong></div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 2em; color: #ff9800;">🤖</div>
+                        <div><strong>AI Enhanced</strong></div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 2em; color: #9c27b0;">🛡️</div>
+                        <div><strong>Enterprise Secure</strong></div>
+                    </div>
+                </div>
+                
+                <p style="margin: 20px 0; font-style: italic;">Generated for DB2 Migration Tools v1.0.0 | Session-Based Architecture | November 22, 2025</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Mermaid
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'default',
+            themeVariables: {
+                primaryColor: '#2a5298',
+                primaryTextColor: '#333',
+                primaryBorderColor: '#1e3c72',
+                lineColor: '#666',
+                secondaryColor: '#f8f9fa',
+                tertiaryColor: '#e3f2fd'
+            },
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true
+            },
+            sequence: {
+                useMaxWidth: true,
+                diagramMarginX: 50,
+                diagramMarginY: 10
+            },
+            classDiagram: {
+                useMaxWidth: true
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add loading animation for diagrams
+        document.addEventListener('DOMContentLoaded', function() {
+            const diagrams = document.querySelectorAll('.mermaid');
+            diagrams.forEach(diagram => {
+                diagram.style.opacity = '0';
+                diagram.style.transition = 'opacity 0.5s ease-in-out';
+                
+                setTimeout(() => {
+                    diagram.style.opacity = '1';
+                }, 100);
+            });
+        });
+    </script>
+</body>
+</html>

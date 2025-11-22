@@ -1,0 +1,127 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Automated Migration Pipeline",
+    "description": "Runs complete DB2 migration pipeline in one call with session storage",
+    "version": "2.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://150.239.167.77:8000"
+    }
+  ],
+  "paths": {
+    "/automated-pipeline": {
+      "post": {
+        "operationId": "automated_migration_pipeline",
+        "summary": "Run complete automated migration pipeline",
+        "description": "Executes end-to-end migration pipeline: discovery \u2192 DDL \u2192 execution \u2192 mapping \u2192 code generation",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "source_schema": {
+                    "type": "string",
+                    "description": "Source schema name",
+                    "example": "DATAPIPESRC"
+                  },
+                  "target_schema": {
+                    "type": "string",
+                    "description": "Target schema name",
+                    "example": "DATAPIPETGT"
+                  },
+                  "table_names": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "List of table names to migrate",
+                    "example": [
+                      "CREDIT_SCORE"
+                    ]
+                  },
+                  "mapping_strategy": {
+                    "type": "string",
+                    "description": "Mapping strategy",
+                    "enum": [
+                      "direct",
+                      "intelligent",
+                      "custom"
+                    ],
+                    "example": "intelligent"
+                  },
+                  "force_recreate_targets": {
+                    "type": "boolean",
+                    "description": "Recreate existing tables",
+                    "example": false
+                  },
+                  "execute_migration": {
+                    "type": "boolean",
+                    "description": "Execute data migration",
+                    "example": false
+                  },
+                  "output_directory": {
+                    "type": "string",
+                    "description": "Output directory for generated files"
+                  },
+                  "source_connection_string": {
+                    "type": "string",
+                    "description": "Optional source connection string"
+                  },
+                  "target_connection_string": {
+                    "type": "string",
+                    "description": "Optional target connection string"
+                  }
+                },
+                "required": [
+                  "source_schema",
+                  "target_schema",
+                  "table_names"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Pipeline completed successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "session_id": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "pipeline_summary": {
+                      "type": "object"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "next_step": {
+                      "type": "string"
+                    },
+                    "complete_results": {
+                      "type": "object",
+                      "description": "Complete pipeline results including all step outputs and final migration artifacts"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

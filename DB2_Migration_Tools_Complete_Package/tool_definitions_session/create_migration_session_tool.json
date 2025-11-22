@@ -1,0 +1,81 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Create Migration Session",
+    "description": "Creates a new migration session for DB2 migration workflow",
+    "version": "2.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://150.239.167.77:8000"
+    }
+  ],
+  "paths": {
+    "/create-session": {
+      "post": {
+        "operationId": "create_migration_session",
+        "summary": "Create new migration session",
+        "description": "Creates a new migration session to track workflow progress and store results server-side",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "source_schema": {
+                    "type": "string",
+                    "description": "Source schema name (optional)",
+                    "example": "DATAPIPESRC"
+                  },
+                  "target_schema": {
+                    "type": "string",
+                    "description": "Target schema name (optional)",
+                    "example": "DATAPIPETGT"
+                  },
+                  "table_names": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "List of table names (optional)",
+                    "example": [
+                      "CREDIT_SCORE"
+                    ]
+                  },
+                  "description": {
+                    "type": "string",
+                    "description": "Session description (optional)"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Session created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "session_id": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

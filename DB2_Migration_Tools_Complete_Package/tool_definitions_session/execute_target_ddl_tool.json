@@ -1,0 +1,87 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Execute Target DDL",
+    "description": "Executes DDL statements from session to create target tables",
+    "version": "2.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://150.239.167.77:8000"
+    }
+  ],
+  "paths": {
+    "/execute-ddl": {
+      "post": {
+        "operationId": "execute_target_ddl",
+        "summary": "Execute DDL to create target tables",
+        "description": "Creates target tables using DDL from session",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "session_id": {
+                    "type": "string",
+                    "description": "Session ID containing DDL results",
+                    "example": "12345678-1234-1234-1234-123456789012"
+                  },
+                  "force_recreate": {
+                    "type": "boolean",
+                    "description": "Whether to recreate existing tables",
+                    "example": false
+                  },
+                  "connection_string": {
+                    "type": "string",
+                    "description": "Optional target database connection string"
+                  }
+                },
+                "required": [
+                  "session_id"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "DDL executed successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "session_id": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "tables_created_count": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "next_step": {
+                      "type": "string"
+                    },
+                    "complete_results": {
+                      "type": "object",
+                      "description": "Complete execution results including created tables, execution status, and any errors"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

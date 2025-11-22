@@ -1,0 +1,88 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Generate Mapping Rules",
+    "description": "Generates intelligent mapping rules using session data",
+    "version": "2.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://150.239.167.77:8000"
+    }
+  ],
+  "paths": {
+    "/generate-mapping-rules": {
+      "post": {
+        "operationId": "generate_mapping_rules",
+        "summary": "Generate intelligent mapping rules",
+        "description": "Creates mapping rules between source and target tables using session data",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "session_id": {
+                    "type": "string",
+                    "description": "Session ID with discovery and execution results",
+                    "example": "12345678-1234-1234-1234-123456789012"
+                  },
+                  "mapping_strategy": {
+                    "type": "string",
+                    "description": "Mapping strategy",
+                    "enum": [
+                      "direct",
+                      "intelligent",
+                      "custom"
+                    ],
+                    "example": "intelligent"
+                  }
+                },
+                "required": [
+                  "session_id"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Mapping rules generated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "session_id": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "total_mappings": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "next_step": {
+                      "type": "string"
+                    },
+                    "complete_results": {
+                      "type": "object",
+                      "description": "Complete mapping rules including column mappings, transformations, and data type conversions"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

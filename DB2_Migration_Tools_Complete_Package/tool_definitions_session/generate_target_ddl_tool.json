@@ -1,0 +1,93 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Generate Target DDL",
+    "description": "Generates target DDL from session metadata",
+    "version": "2.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://150.239.167.77:8000"
+    }
+  ],
+  "paths": {
+    "/generate-ddl": {
+      "post": {
+        "operationId": "generate_target_ddl",
+        "summary": "Generate target DDL statements",
+        "description": "Creates target table DDL using discovery results from session",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "session_id": {
+                    "type": "string",
+                    "description": "Session ID containing discovery results",
+                    "example": "12345678-1234-1234-1234-123456789012"
+                  },
+                  "target_schema": {
+                    "type": "string",
+                    "description": "Target schema name",
+                    "example": "DATAPIPETGT"
+                  },
+                  "table_mapping": {
+                    "type": "object",
+                    "description": "Optional table name mapping (leave empty for direct mapping)",
+                    "additionalProperties": {
+                      "type": "string"
+                    },
+                    "example": {},
+                    "default": {}
+                  }
+                },
+                "required": [
+                  "session_id",
+                  "target_schema"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "DDL generated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "session_id": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "total_ddl_statements": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "next_step": {
+                      "type": "string"
+                    },
+                    "complete_results": {
+                      "type": "object",
+                      "description": "Complete DDL generation results including generated DDL statements for all tables"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

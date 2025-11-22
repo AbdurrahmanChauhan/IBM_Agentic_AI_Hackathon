@@ -1,0 +1,100 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Discover Source Metadata",
+    "description": "Discovers DB2 source metadata and stores results in server session",
+    "version": "2.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://150.239.167.77:8000"
+    }
+  ],
+  "paths": {
+    "/discover-metadata": {
+      "post": {
+        "operationId": "discover_source_metadata",
+        "summary": "Discover DB2 source metadata",
+        "description": "Analyzes DB2 source tables and stores complete metadata in server session",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "session_id": {
+                    "type": "string",
+                    "description": "Optional existing session ID (creates new if not provided)"
+                  },
+                  "source_schema": {
+                    "type": "string",
+                    "description": "Source DB2 schema name",
+                    "example": "DATAPIPESRC"
+                  },
+                  "table_names": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "List of table names to analyze",
+                    "example": [
+                      "CREDIT_SCORE"
+                    ]
+                  },
+                  "connection_string": {
+                    "type": "string",
+                    "description": "Optional DB2 connection string (uses default if not provided)"
+                  }
+                },
+                "required": [
+                  "source_schema",
+                  "table_names"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Discovery completed successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "session_id": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "total_tables_found": {
+                      "type": "integer"
+                    },
+                    "total_columns_discovered": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "next_step": {
+                      "type": "string"
+                    },
+                    "complete_results": {
+                      "type": "object",
+                      "description": "Complete discovery results including table metadata, column details, constraints, and indexes"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

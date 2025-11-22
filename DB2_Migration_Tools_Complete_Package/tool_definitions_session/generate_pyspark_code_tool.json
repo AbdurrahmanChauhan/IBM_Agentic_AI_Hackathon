@@ -1,0 +1,90 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Generate PySpark Code",
+    "description": "Generates AI-enhanced PySpark migration code using session data",
+    "version": "2.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://150.239.167.77:8000"
+    }
+  ],
+  "paths": {
+    "/generate-pyspark-code": {
+      "post": {
+        "operationId": "generate_pyspark_code",
+        "summary": "Generate AI-enhanced PySpark code",
+        "description": "Creates migration PySpark code using mapping rules from session",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "session_id": {
+                    "type": "string",
+                    "description": "Session ID with mapping rules",
+                    "example": "12345678-1234-1234-1234-123456789012"
+                  },
+                  "output_file_path": {
+                    "type": "string",
+                    "description": "Optional path to save code file"
+                  },
+                  "use_ai_enhancement": {
+                    "type": "boolean",
+                    "description": "Whether to use AI enhancement",
+                    "example": true
+                  }
+                },
+                "required": [
+                  "session_id"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "PySpark code generated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "session_id": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "ai_enhanced": {
+                      "type": "boolean"
+                    },
+                    "code_length": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "next_step": {
+                      "type": "string"
+                    },
+                    "complete_results": {
+                      "type": "object",
+                      "description": "Complete PySpark code generation results including full source code, imports, and configuration"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
