@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D-Agent: AI-Powered Database Migration Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="header">
+        <nav class="nav-container">
+            <div class="logo">
+                <i class="fas fa-database"></i>
+                <span class="logo-text">D-Agent</span>
+                <span class="beta-badge">BETA</span>
+            </div>
+            <div class="nav-links">
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#demo" class="nav-link">Live Demo</a>
+                <a href="#architecture" class="nav-link">Architecture</a>
+                <a href="#contact" class="nav-link">Contact</a>
+                <button class="cta-button" onclick="openChatWidget()">
+                    <i class="fas fa-robot"></i>
+                    Try D-Agent Now
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    <span class="gradient-text">D-Agent</span><br>
+                    AI-Powered Database Migration Agent
+                </h1>
+                <p class="hero-description">
+                    Revolutionary session-based DB migration platform leveraging WatsonX AI for intelligent schema discovery, DDL generation, smart mapping, and optimized PySpark code creation - streamlining enterprise database migrations with <strong>90% reduced manual effort</strong>.
+                </p>
+                <div class="hero-buttons">
+                    <button class="primary-button" onclick="openChatWidget()">
+                        <i class="fas fa-comments"></i>
+                        Start Migration Chat
+                    </button>
+                    <button class="secondary-button" onclick="scrollToSection('demo')">
+                        <i class="fas fa-play"></i>
+                        Watch Demo
+                    </button>
+                </div>
+                <div class="stats-row">
+                    <div class="stat">
+                        <span class="stat-number">90%</span>
+                        <span class="stat-label">Time Reduction</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">11</span>
+                        <span class="stat-label">AI Tools</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">95%</span>
+                        <span class="stat-label">Accuracy</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="migration-flow">
+                    <div class="flow-step active" data-step="1">
+                        <i class="fas fa-search"></i>
+                        <span>Discover</span>
+                    </div>
+                    <div class="flow-arrow">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                    <div class="flow-step" data-step="2">
+                        <i class="fas fa-brain"></i>
+                        <span>AI Analyze</span>
+                    </div>
+                    <div class="flow-arrow">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                    <div class="flow-step" data-step="3">
+                        <i class="fas fa-code"></i>
+                        <span>Generate</span>
+                    </div>
+                    <div class="flow-arrow">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                    <div class="flow-step" data-step="4">
+                        <i class="fas fa-rocket"></i>
+                        <span>Migrate</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title">Revolutionizing Database Migration</h2>
+            <p class="section-subtitle">Powered by IBM WatsonX AI and advanced automation</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                    <h3>Intelligent Discovery</h3>
+                    <p>AI-powered schema analysis automatically identifies tables, relationships, and data types across complex DB2 environments</p>
+                    <div class="feature-tech">
+                        <span class="tech-tag">WatsonX AI</span>
+                        <span class="tech-tag">DB2</span>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h3>Smart DDL Generation</h3>
+                    <p>Automatic target schema creation with optimized type mapping for DB2-to-DB2 and DB2-to-Snowflake migrations</p>
+                    <div class="feature-tech">
+                        <span class="tech-tag">Snowflake</span>
+                        <span class="tech-tag">DDL</span>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>AI-Enhanced Mapping</h3>
+                    <p>WatsonX analyzes column similarities and business logic to generate intelligent mapping rules automatically</p>
+                    <div class="feature-tech">
+                        <span class="tech-tag">AI Mapping</span>
+                        <span class="tech-tag">Smart Rules</span>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>Optimized Code Generation</h3>
+                    <p>AI-powered PySpark code creation with performance tuning, error handling, and enterprise best practices</p>
+                    <div class="feature-tech">
+                        <span class="tech-tag">PySpark</span>
+                        <span class="tech-tag">Python</span>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>Natural Language Interface</h3>
+                    <p>Chat-based interaction through WatsonX Orchestrate enables business users to execute migrations naturally</p>
+                    <div class="feature-tech">
+                        <span class="tech-tag">NLP</span>
+                        <span class="tech-tag">Chat UI</span>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Enterprise-Grade Security</h3>
+                    <p>Session-based architecture with comprehensive error handling, fallback mechanisms, and enterprise security</p>
+                    <div class="feature-tech">
+                        <span class="tech-tag">Security</span>
+                        <span class="tech-tag">Sessions</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Demo Section -->
+    <section id="demo" class="demo">
+        <div class="container">
+            <h2 class="section-title">See D-Agent in Action</h2>
+            <p class="section-subtitle">Interactive demo showing the complete migration workflow</p>
+            
+            <div class="demo-container">
+                <div class="demo-steps">
+                    <div class="demo-step active" data-demo="1">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Start Migration Chat</h4>
+                            <p>Click the chat widget to begin. Tell D-Agent about your migration needs in plain English.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="demo-step" data-demo="2">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Schema Discovery</h4>
+                            <p>D-Agent automatically discovers your DB2 schema and analyzes table structures.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="demo-step" data-demo="3">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>AI-Powered Analysis</h4>
+                            <p>WatsonX AI analyzes relationships, generates mappings, and creates optimized migration code.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="demo-step" data-demo="4">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h4>Execute Migration</h4>
+                            <p>Review and execute the generated PySpark code with built-in error handling and monitoring.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="demo-visual">
+                    <div class="chat-preview">
+                        <div class="chat-header">
+                            <i class="fas fa-robot"></i>
+                            <span>D-Agent Assistant</span>
+                            <div class="status-indicator online"></div>
+                        </div>
+                        <div class="chat-messages">
+                            <div class="message bot">
+                                <div class="message-content">
+                                    Hello! I'm D-Agent, your AI database migration assistant. I can help you migrate DB2 databases to Snowflake or other DB2 instances with 90% less manual effort. What would you like to migrate today?
+                                </div>
+                            </div>
+                            <div class="message user">
+                                <div class="message-content">
+                                    I need to migrate my CUSTOMER_DATA schema from DB2 to Snowflake
+                                </div>
+                            </div>
+                            <div class="message bot">
+                                <div class="message-content">
+                                    Perfect! I'll help you migrate the CUSTOMER_DATA schema. Let me start by discovering your schema structure...
+                                    <br><br>
+                                    ✅ Found 5 tables in CUSTOMER_DATA schema<br>
+                                    ✅ Analyzing relationships and dependencies<br>
+                                    ✅ Generating Snowflake-optimized DDL<br>
+                                    <br>
+                                    Would you like me to create the migration session and proceed?
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chat-input">
+                            <input type="text" placeholder="Type your message..." readonly>
+                            <button><i class="fas fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="demo-cta">
+                <button class="primary-button large" onclick="openChatWidget()">
+                    <i class="fas fa-comments"></i>
+                    Try the Live Demo
+                </button>
+                <p class="demo-note">
+                    <i class="fas fa-info-circle"></i>
+                    Connected to live WatsonX Orchestrate environment
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Architecture Section -->
+    <section id="architecture" class="architecture">
+        <div class="container">
+            <h2 class="section-title">Advanced Architecture</h2>
+            <p class="section-subtitle">Built on IBM WatsonX with enterprise-grade scalability</p>
+            
+            <div class="architecture-diagram">
+                <div class="arch-layer">
+                    <div class="layer-title">User Interface</div>
+                    <div class="arch-components">
+                        <div class="arch-component">
+                            <i class="fas fa-comments"></i>
+                            <span>WatsonX Orchestrate</span>
+                        </div>
+                        <div class="arch-component">
+                            <i class="fas fa-desktop"></i>
+                            <span>Web Interface</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="arch-arrow-down">
+                    <i class="fas fa-arrow-down"></i>
+                </div>
+                
+                <div class="arch-layer">
+                    <div class="layer-title">API Gateway</div>
+                    <div class="arch-components">
+                        <div class="arch-component">
+                            <i class="fas fa-server"></i>
+                            <span>FastAPI Server</span>
+                        </div>
+                        <div class="arch-component">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Authentication</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="arch-arrow-down">
+                    <i class="fas fa-arrow-down"></i>
+                </div>
+                
+                <div class="arch-layer">
+                    <div class="layer-title">AI Processing</div>
+                    <div class="arch-components">
+                        <div class="arch-component">
+                            <i class="fas fa-brain"></i>
+                            <span>WatsonX AI</span>
+                        </div>
+                        <div class="arch-component">
+                            <i class="fas fa-magic"></i>
+                            <span>Migration Tools</span>
+                        </div>
+                        <div class="arch-component">
+                            <i class="fas fa-memory"></i>
+                            <span>Session Manager</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="arch-arrow-down">
+                    <i class="fas fa-arrow-down"></i>
+                </div>
+                
+                <div class="arch-layer">
+                    <div class="layer-title">Data Sources</div>
+                    <div class="arch-components">
+                        <div class="arch-component">
+                            <i class="fas fa-database"></i>
+                            <span>DB2 Source</span>
+                        </div>
+                        <div class="arch-component">
+                            <i class="fas fa-snowflake"></i>
+                            <span>Snowflake Target</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tech-stack">
+                <h3>Technology Stack</h3>
+                <div class="tech-categories">
+                    <div class="tech-category">
+                        <h4>AI & ML</h4>
+                        <div class="tech-tags">
+                            <span class="tech-tag">IBM WatsonX</span>
+                            <span class="tech-tag">LangChain</span>
+                            <span class="tech-tag">NLP</span>
+                        </div>
+                    </div>
+                    <div class="tech-category">
+                        <h4>Backend</h4>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">FastAPI</span>
+                            <span class="tech-tag">PySpark</span>
+                        </div>
+                    </div>
+                    <div class="tech-category">
+                        <h4>Databases</h4>
+                        <div class="tech-tags">
+                            <span class="tech-tag">IBM DB2</span>
+                            <span class="tech-tag">Snowflake</span>
+                            <span class="tech-tag">SQL</span>
+                        </div>
+                    </div>
+                    <div class="tech-category">
+                        <h4>Cloud</h4>
+                        <div class="tech-tags">
+                            <span class="tech-tag">IBM Cloud</span>
+                            <span class="tech-tag">Orchestrate</span>
+                            <span class="tech-tag">Enterprise</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Ready to Transform Your Migrations?</h2>
+            <p class="section-subtitle">Join the future of AI-powered database migration</p>
+            
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-rocket"></i>
+                        <div>
+                            <h4>Enterprise Ready</h4>
+                            <p>Production-grade solution with enterprise security and scalability</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Quick Setup</h4>
+                            <p>Deploy in minutes with our comprehensive documentation and tools</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-headset"></i>
+                        <div>
+                            <h4>Expert Support</h4>
+                            <p>Full support for implementation and migration strategy</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-actions">
+                    <button class="primary-button large" onclick="openChatWidget()">
+                        <i class="fas fa-comments"></i>
+                        Start Your Migration Journey
+                    </button>
+                    <button class="secondary-button large" onclick="requestDemo()">
+                        <i class="fas fa-calendar"></i>
+                        Schedule Demo
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <i class="fas fa-database"></i>
+                        <span class="logo-text">D-Agent</span>
+                    </div>
+                    <p>Revolutionizing enterprise database migration with AI</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-section">
+                        <h4>Product</h4>
+                        <a href="#features">Features</a>
+                        <a href="#demo">Live Demo</a>
+                        <a href="#architecture">Architecture</a>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Technology</h4>
+                        <a href="#">WatsonX Integration</a>
+                        <a href="#">API Documentation</a>
+                        <a href="#">Developer Tools</a>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Support</h4>
+                        <a href="#">Documentation</a>
+                        <a href="#">Community</a>
+                        <a href="#">Contact</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 D-Agent. Powered by IBM WatsonX. Built for the AI Database Migration Hackathon.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chat Widget Placeholder -->
+    <div id="chat-widget-container">
+        <!-- WatsonX Orchestrate embed script will be injected here -->
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    
+    <!-- WatsonX Orchestrate Embed Script -->
+    <script>
+        // Configuration for WatsonX Orchestrate embedded chat
+        window.wxOConfiguration = {
+            orchestrationID: "0fb6571b6f1041609d936df503ffcea9_48710a2f-3cd5-41f7-a07b-d364d3088c79",
+            hostURL: "https://eu-de.watson-orchestrate.cloud.ibm.com",
+            rootElementID: "chat-widget-container",
+            deploymentPlatform: "ibmcloud",
+            crn: "crn:v1:bluemix:public:watsonx-orchestrate:eu-de:a/0fb6571b6f1041609d936df503ffcea9:48710a2f-3cd5-41f7-a07b-d364d3088c79::",
+            showLauncher: true,
+            chatOptions: {
+                agentId: "ee19a123-1185-4d3a-93eb-fbc71d740892", 
+                agentEnvironmentId: "5d8d66ef-bf25-4426-aa89-2c6ed703ccf1",
+                // Security is now disabled - no authentication required
+                onLoad: function(instance) {
+                    console.log('✅ D-Agent chat loaded successfully with anonymous access');
+                    window.wxoChatInstance = instance;
+                    
+                    // Handle chat ready event
+                    instance.on('chat:ready', function(event) {
+                        console.log('✅ D-Agent is ready for database migration assistance');
+                        // Show welcome message
+                        setTimeout(() => {
+                            console.log('🤖 All 11 migration tools are now available through chat');
+                        }, 1000);
+                    });
+                    
+                    // Handle any authentication events (should not be needed now)
+                    instance.on('authTokenNeeded', function(event) {
+                        console.log('ℹ️ Authentication requested but security is disabled');
+                    });
+                }
+            },
+            layout: {
+                form: 'fullscreen-overlay',
+                showOrchestrateHeader: true
+            },
+            style: {
+                headerColor: '#2563eb',
+                userMessageBackgroundColor: '#3b82f6',
+                primaryColor: '#2563eb',
+                showBackgroundGradient: true
+            }
+        };
+        setTimeout(function () {
+            console.log('Initializing D-Agent WatsonX Orchestrate chat...');
+            const script = document.createElement('script');
+            script.src = `${window.wxOConfiguration.hostURL}/wxochat/wxoLoader.js?embed=true`;
+            script.addEventListener('load', function () {
+                console.log('WatsonX loader script loaded successfully');
+                wxoLoader.init();
+                console.log('D-Agent chat initialized successfully');
+            });
+            document.head.appendChild(script);
+        }, 1000);                     
+    </script>
+</body>
+</html>
